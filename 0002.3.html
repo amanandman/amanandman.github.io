@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>商品详情</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:微软雅黑;}
+body{padding:30px;background:#f4f4f4;}
+.wrap{
+  background:#fff;
+  padding:20px;
+  border-radius:8px;
+  max-width:700px;
+  margin:0 auto;
+}
+.row{
+  display:flex;
+  gap:20px;
+  margin-bottom:25px;
+}
+.img-box img{
+  width:220px;
+  border:1px solid #ddd;
+}
+.info{flex:1;}
+.name{font-size:22px;margin-bottom:12px;}
+.price-text{color:red;font-size:20px;margin-bottom:12px;}
+.num-row{margin-bottom:20px;}
+#num{
+  width:60px;
+  padding:6px;
+  font-size:16px;
+}
+.buy-btn{
+  width:100%;
+  padding:12px;
+  background:red;
+  color:white;
+  border:none;
+  font-size:18px;
+  border-radius:6px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <div class="img-box">
+      <!-- 改成你的商品图片 -->
+      <img id="goodImg" src="0002.1.png" alt="商品">
+    </div>
+    <div class="info">
+      <div class="name" id="goodName">电梯防护膜</div>
+      <div class="price-text">单价：<span id="singlePrice">25</span> 元</div>
+      <div class="num-row">
+        购买数量：
+        <input type="number" id="num" value="1" min="1">
+      </div>
+      <div class="price-text">合计：<span id="total">25</span> 元</div>
+    </div>
+  </div>
+  <button class="buy-btn" id="buyBtn">立即购买</button>
+</div>
+
+<script>
+// 基础数据
+const singlePrice = 25;
+const numInput = document.getElementById('num');
+const totalSpan = document.getElementById('total');
+const buyBtn = document.getElementById('buyBtn');
+
+// 数量变化自动算总价
+numInput.oninput = function(){
+  let n = parseInt(this.value);
+  if(isNaN(n) || n < 1) n = 1;
+  this.value = n;
+  totalSpan.innerText = singlePrice * n;
+}
+
+// 点击购买跳转，你把 href 换成你的结算页面文件名
+buyBtn.onclick = function(){
+  let count = numInput.value;
+  // 跳转结算页，顺便把数量带过去（可选）
+  location.href = "0002.4.html?count=" + count;
+}
+</script>
+</body>
+</html>
