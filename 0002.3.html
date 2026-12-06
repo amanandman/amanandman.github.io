@@ -55,7 +55,7 @@ body{padding:30px;background:#f4f4f4;}
       <div class="price-text">单价：<span id="singlePrice">25</span> 元</div>
       <div class="num-row">
         购买数量：
-        <input type="number" id="num" value="1" min="1">
+        <input type="number" id="num" value="1">
       </div>
       <div class="price-text">合计：<span id="total">25</span> 元</div>
     </div>
@@ -73,17 +73,24 @@ const buyBtn = document.getElementById('buyBtn');
 // 数量变化自动算总价
 numInput.oninput = function(){
   let n = parseInt(this.value);
-  if(isNaN(n) || n < 1) n = 1;
-  this.value = n;
+  if (isNaN(n) || n <= 0) {
+    totalSpan.innerText = 0;
+    return;
+  }
   totalSpan.innerText = singlePrice * n;
 }
 
+
 // 点击购买跳转，你把 href 换成你的结算页面文件名
 buyBtn.onclick = function(){
-  let count = numInput.value;
-  // 跳转结算页，顺便把数量带过去（可选）
-  location.href = "0002.4.html?count=" + count;
+  let n = parseInt(numInput.value);
+  if(isNaN(n) || n <= 0){
+    alert("请输入有效的购买数量");
+    return;
+  }
+  location.href = "0002.4.html?count=" + n;
 }
+
 </script>
 </body>
 </html>
